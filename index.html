@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dcl4pps · Apps para Android</title>
+<meta name="description" content="dcl4pps desarrolla apps para Android sencillas, cuidadas y respetuosas con tus datos. Creadores de Cromitos, la app para llevar tus álbumes de cromos.">
+<meta name="theme-color" content="#054920">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dcl4pps · Apps para Android">
+<meta property="og:description" content="Apps sencillas, cuidadas y respetuosas con tus datos. Creadores de Cromitos.">
+<meta property="og:image" content="https://dcl4pps.github.io/img/og.png">
+<style>
+@font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap;}
+:root{--verde:#054920;--verde-2:#0B5A2A;--hoja:#EEF5EC;--tinta:#10251A;--amarillo:#FFC93C;--blanco:#FFFFFF;--suave:#4D6455;--linea:#CFE0CC;--claro:#DDEBDF;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:"Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--hoja);font-size:18px;line-height:1.6;}
+a{color:var(--verde);}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:6px;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+/* Cabecera */
+header{background:var(--verde);color:var(--blanco);position:relative;overflow:hidden;}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:relative;z-index:1;}
+.nav nav{display:flex;gap:26px;}
+.nav nav a{color:var(--claro);text-decoration:none;font-weight:600;font-size:16px;}
+.nav nav a:hover{color:var(--blanco);}
+.brand{display:block;line-height:0;}
+.hero{padding:70px 0 110px;position:relative;z-index:1;max-width:720px;}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-0.03em;font-weight:800;margin:0 0 20px;}
+.hero h1 em{font-style:normal;color:var(--amarillo);}
+.hero p{font-size:clamp(18px,2.4vw,22px);color:var(--claro);margin:0;max-width:600px;}
+.deco{position:absolute;border-radius:16px;background:var(--verde-2);}
+.deco.y{background:var(--amarillo);opacity:.9;}
+
+/* Secciones */
+section{padding:84px 0 20px;}
+h2{font-size:clamp(30px,4.5vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 10px;color:var(--verde);}
+.sub{color:var(--suave);margin:0 0 34px;max-width:620px;}
+
+.app{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;background:var(--blanco);border:1px solid var(--linea);border-radius:24px;padding:30px;}
+.app img{width:120px;height:120px;border-radius:28px;display:block;}
+.app h3{margin:0;font-size:28px;letter-spacing:-0.01em;}
+.app .kicker{margin:2px 0 12px;color:var(--suave);font-weight:600;font-size:16px;}
+.app p{margin:0 0 14px;}
+.app ul{margin:0 0 22px;padding-left:20px;color:var(--suave);}
+.app li{margin:2px 0;}
+.btns{display:flex;flex-wrap:wrap;gap:12px;}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:12px 20px;font-weight:700;font-size:17px;text-decoration:none;border:0;}
+.btn.web{background:var(--verde);color:var(--blanco);}
+.btn.play{background:var(--tinta);color:var(--blanco);padding:10px 20px 10px 14px;line-height:1.15;}
+.btn.play small{display:block;font-weight:450;font-size:13px;opacity:.8;}
+.btn.play[aria-disabled="true"]{cursor:default;}
+.next{margin-top:18px;border:2px dashed var(--linea);border-radius:24px;padding:22px 30px;color:var(--suave);}
+
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;}
+.value{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:22px;}
+.value b{display:block;font-size:19px;margin-bottom:4px;color:var(--tinta);}
+.value span{color:var(--suave);font-size:16px;}
+
+.contact{background:var(--verde);color:var(--blanco);border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;}
+.contact h2{color:var(--blanco);margin:0 0 6px;}
+.contact p{margin:0;color:var(--claro);}
+.mail{background:var(--amarillo);color:var(--tinta);}
+
+footer{padding:60px 0 46px;color:var(--suave);font-size:15px;}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border-top:1px solid var(--linea);padding-top:24px;}
+footer a{color:var(--suave);}
+
+@media (max-width:720px){
+  .nav nav{display:none;}
+  .deco{display:none;}
+  .deco.y{display:block;right:8% !important;bottom:-40px !important;}
+  .hero{padding:44px 0 80px;}
+  .app{grid-template-columns:1fr;padding:24px;}
+  .app img{width:88px;height:88px;border-radius:22px;}
+  .values{grid-template-columns:1fr;}
+  .contact{padding:30px 24px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="deco" style="width:120px;height:140px;right:6%;top:120px;transform:rotate(9deg)"></div>
+  <div class="deco y" style="width:90px;height:105px;right:22%;bottom:-30px;transform:rotate(-8deg)"></div>
+  <div class="deco" style="width:150px;height:175px;right:-30px;bottom:30px;transform:rotate(-12deg)"></div>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="./" aria-label="dcl4pps, inicio">
+        <svg viewBox="0 0 448 124" height="40" aria-hidden="true" focusable="false">
+          <text x="0" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#FFFFFF">dcl</text>
+          <g transform="translate(150 8) rotate(-5 48 54)">
+            <rect width="96" height="112" rx="14" fill="#FFC93C"/>
+            <path d="M58 20 L26 92 M58 20 L58 96 M20 70 L82 70" fill="none" stroke="#10251A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="252" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#FFFFFF">pps</text>
+        </svg>
+      </a>
+      <nav aria-label="Secciones"><a href="#apps">Apps</a><a href="#contacto">Contacto</a></nav>
+    </div>
+    <div class="hero">
+      <h1>Apps sencillas, <em>bien hechas</em>.</h1>
+      <p>En dcl4pps hacemos apps para Android que resuelven una cosa y la resuelven bien: sin registros, sin complicaciones y respetando tus datos.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="apps">
+    <div class="wrap">
+      <h2>Nuestras apps</h2>
+      <p class="sub">Pocas, pero cuidadas al detalle.</p>
+
+      <article class="app">
+        <img src="img/cromitos.png" alt="Icono de Cromitos">
+        <div>
+          <h3>Cromitos</h3>
+          <p class="kicker">Faltas y repes de tus álbumes de cromos</p>
+          <p>Marca los cromos que tienes y Cromitos te dice al momento cuáles te faltan y cuáles están repes, con la lista preparada para cambiar.</p>
+          <ul>
+            <li>Listas de faltas y repes listas para compartir por WhatsApp o en grupos.</li>
+            <li>Cruza tu colección con la de otra persona y ve qué os podéis cambiar.</li>
+            <li>Sin registro y sin conexión: tus datos se quedan en tu móvil.</li>
+          </ul>
+          <div class="btns">
+            <a class="btn web" href="https://cromitos.app/">Ver la web de Cromitos</a>
+            <a class="btn play" href="https://play.google.com/store/apps/details?id=com.danilocl.cromitos">
+              <svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
+              <span><small>Descárgala en</small>Google Play</span>
+            </a>
+          </div>
+        </div>
+      </article>
+      <div class="next">Más apps en camino.</div>
+
+      <div class="values">
+        <div class="value"><b>Sin registro</b><span>Abres la app y la usas. No pedimos cuentas ni contraseñas.</span></div>
+        <div class="value"><b>Tus datos, en tu móvil</b><span>Lo que guardas se queda en tu dispositivo, no en nuestros servidores.</span></div>
+        <div class="value"><b>Gratis</b><span>Las apps se pueden usar gratis; algunas se mantienen con anuncios.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Contacto</h2>
+          <p>¿Dudas, ideas o problemas con alguna app? Escríbenos.</p>
+        </div>
+        <a class="btn mail" href="mailto:dcl4pps@gmail.com">dcl4pps@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© <span id="year">2026</span> dcl4pps</span>
+      <span><a href="legal.html">Aviso legal</a> · <a href="legal.html#privacidad">Privacidad</a> · <a id="playdev" href="https://play.google.com/store/apps/developer?id=dcl4pps">dcl4pps en Google Play</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+/* Cambiar a true cuando Cromitos esté publicada en Google Play */
+const PLAY_PUBLISHED = false;
+if(!PLAY_PUBLISHED){
+  const a = document.querySelector('.btn.play');
+  a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+  a.querySelector('small').textContent = 'Muy pronto en';
+  const d = document.getElementById('playdev'); d.previousSibling.remove(); d.remove();
+}
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
