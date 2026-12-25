@@ -3,117 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>dcl4pps · Apps para Android</title>
-<meta name="description" content="dcl4pps desarrolla apps para Android sencillas, cuidadas y respetuosas con tus datos. Creadores de Cromitos, la app para llevar tus álbumes de cromos.">
-<meta name="theme-color" content="#054920">
+<title>dcl4pps · Apps y juegos para Android</title>
+<meta name="description" content="dcl4pps es un estudio independiente que hace apps y juegos para Android: sencillos, cuidados y respetuosos con tus datos. Cromitos, Ohmazonia y lo que venga.">
+<meta name="theme-color" content="#F6F5F1">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="dcl4pps · Apps para Android">
-<meta property="og:description" content="Apps sencillas, cuidadas y respetuosas con tus datos. Creadores de Cromitos.">
+<meta property="og:title" content="dcl4pps · Apps y juegos para Android">
+<meta property="og:description" content="Apps y juegos para Android, sencillos y respetuosos con tus datos.">
 <meta property="og:image" content="https://dcl4pps.github.io/img/og.png">
 <style>
 @font-face{font-family:"Bricolage";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap;}
-:root{--verde:#054920;--verde-2:#0B5A2A;--hoja:#EEF5EC;--tinta:#10251A;--amarillo:#FFC93C;--blanco:#FFFFFF;--suave:#4D6455;--linea:#CFE0CC;--claro:#DDEBDF;}
+:root{
+  --bg:#F6F5F1; --ink:#111318; --muted:#5D6270; --line:#E5E3DB; --card:#FFFFFF;
+  --yellow:#FFC93C; --indigo:#4F46E5; --mint:#14B8A6; --coral:#FF6B4A;
+}
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{margin:0;font-family:"Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--hoja);font-size:18px;line-height:1.6;}
-a{color:var(--verde);}
-:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:6px;}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+body{margin:0;font-family:"Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:var(--indigo);}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:8px;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
 
-/* Cabecera */
-header{background:var(--verde);color:var(--blanco);position:relative;overflow:hidden;}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:relative;z-index:1;}
-.nav nav{display:flex;gap:26px;}
-.nav nav a{color:var(--claro);text-decoration:none;font-weight:600;font-size:16px;}
-.nav nav a:hover{color:var(--blanco);}
+/* Barra superior */
+.top{position:sticky;top:0;z-index:10;background:rgba(246,245,241,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s;}
+.top.scrolled{border-bottom-color:var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;}
 .brand{display:block;line-height:0;}
-.hero{padding:70px 0 110px;position:relative;z-index:1;max-width:720px;}
-.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.02;letter-spacing:-0.03em;font-weight:800;margin:0 0 20px;}
-.hero h1 em{font-style:normal;color:var(--amarillo);}
-.hero p{font-size:clamp(18px,2.4vw,22px);color:var(--claro);margin:0;max-width:600px;}
-.deco{position:absolute;border-radius:16px;background:var(--verde-2);}
-.deco.y{background:var(--amarillo);opacity:.9;}
+.nav nav{display:flex;gap:6px;}
+.nav nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;}
+.nav nav a:hover{background:rgba(17,19,24,.06);}
+.nav nav a.cta{background:var(--ink);color:#fff;}
+.nav nav a.cta:hover{background:#2a2d36;}
+
+/* Portada */
+.hero{position:relative;padding:72px 0 96px;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;}
+.b1{width:420px;height:420px;background:var(--indigo);right:-80px;top:-60px;opacity:.28;}
+.b2{width:320px;height:320px;background:var(--yellow);right:180px;top:160px;opacity:.45;}
+.b3{width:300px;height:300px;background:var(--mint);right:-40px;top:300px;opacity:.28;}
+.hero .wrap{position:relative;}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--muted);}
+.pill i{width:22px;height:22px;border-radius:7px;background:var(--yellow);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--ink);font-size:13px;transform:rotate(-6deg);}
+.hero h1{font-size:clamp(44px,8vw,92px);line-height:.98;letter-spacing:-0.045em;font-weight:800;margin:22px 0 22px;max-width:900px;}
+.hero h1 .hl{background:linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 92%, transparent 92%);padding:0 .06em;}
+.hero h1 .grad{background:linear-gradient(90deg,var(--indigo),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{font-size:clamp(18px,2.3vw,22px);color:var(--muted);margin:0 0 34px;max-width:620px;}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;}
+.stack{position:absolute;right:40px;top:40px;width:330px;height:330px;}
+.stack img{position:absolute;width:190px;height:190px;border-radius:46px;box-shadow:0 30px 60px -20px rgba(17,19,24,.45);border:6px solid #fff;}
+.stack .s1{left:0;top:30px;transform:rotate(-9deg);}
+.stack .s2{right:0;top:120px;transform:rotate(7deg);}
+.stack .s3{left:96px;top:-10px;width:70px;height:80px;border-radius:14px;background:var(--yellow);transform:rotate(-6deg);box-shadow:0 14px 30px -12px rgba(17,19,24,.4);}
+@media (max-width:1020px){ .stack{display:none;} }
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:13px 22px;font-weight:700;font-size:16px;text-decoration:none;border:0;transition:transform .15s, background .15s;}
+.btn:hover{transform:translateY(-1px);}
+.btn.dark{background:var(--ink);color:#fff;}
+.btn.light{background:var(--card);color:var(--ink);border:1px solid var(--line);}
+.btn.play{background:var(--ink);color:#fff;padding:10px 20px 10px 14px;line-height:1.15;}
+.btn.play small{display:block;font-weight:450;font-size:12.5px;opacity:.75;}
+.btn[aria-disabled="true"]{cursor:default;transform:none;}
+.btn.web[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px dashed #CFCBBF;}
 
 /* Secciones */
-section{padding:84px 0 20px;}
-h2{font-size:clamp(30px,4.5vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0 0 10px;color:var(--verde);}
-.sub{color:var(--suave);margin:0 0 34px;max-width:620px;}
+section{padding:88px 0 0;}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin:0 0 10px;}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-0.035em;margin:0 0 14px;}
+.sub{color:var(--muted);margin:0 0 40px;max-width:620px;}
 
-.app{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;background:var(--blanco);border:1px solid var(--linea);border-radius:24px;padding:30px;}
-.app img{width:120px;height:120px;border-radius:28px;display:block;}
-.app h3{margin:0;font-size:28px;letter-spacing:-0.01em;}
-.app .kicker{margin:2px 0 12px;color:var(--suave);font-weight:600;font-size:16px;}
-.app p{margin:0 0 14px;}
-.app ul{margin:0 0 22px;padding-left:20px;color:var(--suave);}
-.app li{margin:2px 0;}
-.btns{display:flex;flex-wrap:wrap;gap:12px;}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:12px 20px;font-weight:700;font-size:17px;text-decoration:none;border:0;}
-.btn.web{background:var(--verde);color:var(--blanco);}
-.btn.play{background:var(--tinta);color:var(--blanco);padding:10px 20px 10px 14px;line-height:1.15;}
-.btn.play small{display:block;font-weight:450;font-size:13px;opacity:.8;}
-.btn.play[aria-disabled="true"]{cursor:default;}
-.btn.web[aria-disabled="true"]{cursor:default;background:var(--linea);color:var(--suave);}
-.app + .app{margin-top:20px;}
-.app.app-banner{grid-template-columns:1fr;gap:22px;padding:0 0 30px;overflow:hidden;}
-.app.app-banner .banner{width:100%;height:auto;border-radius:0;aspect-ratio:1024/500;object-fit:cover;}
-.app.app-banner > div{padding:0 30px;}
-.soon{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:#FFC93C;color:#3a2a00;font-size:13px;font-weight:700;letter-spacing:0;}
-.next{margin-top:18px;border:2px dashed var(--linea);border-radius:24px;padding:22px 30px;color:var(--suave);}
+/* Apps */
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.app{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(17,19,24,.03),0 18px 40px -28px rgba(17,19,24,.35);transition:transform .2s, box-shadow .2s;}
+.app:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(17,19,24,.03),0 26px 50px -28px rgba(17,19,24,.45);}
+.app .banner{display:block;width:100%;height:auto;aspect-ratio:1024/500;object-fit:cover;}
+.app .body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1;}
+.app .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.app h3{margin:0;font-size:30px;letter-spacing:-0.025em;line-height:1.1;}
+.tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:700;}
+.tag.live{background:#E3F6EA;color:#13622F;}
+.tag.soon{background:#FFF1C7;color:#6B4E00;}
+.tag.kind{background:#EEF0FF;color:#3730A3;}
+.app .kicker{margin:6px 0 12px;color:var(--muted);font-weight:600;font-size:15.5px;}
+.app p.desc{margin:0 0 14px;}
+.app ul{list-style:none;margin:0 0 24px;padding:0;color:var(--muted);font-size:16.5px;}
+.app li{position:relative;padding-left:28px;margin:6px 0;}
+.app li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:6px;background:var(--a, var(--indigo));opacity:.14;}
+.app li::after{content:"";position:absolute;left:5px;top:10px;width:8px;height:5px;border-left:2.5px solid var(--a, var(--indigo));border-bottom:2.5px solid var(--a, var(--indigo));transform:rotate(-45deg);}
+.app .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;}
+.app.cromitos{--a:#0E7A3A;}
+.app.ohmazonia{--a:#C026D3;}
+.app .btn.web{background:var(--a);color:#fff;}
+.app .btn.web[aria-disabled="true"]{background:transparent;color:var(--muted);border:1px dashed #CFCBBF;}
+.next{margin-top:24px;border:1.5px dashed #CFCBBF;border-radius:24px;padding:22px 28px;color:var(--muted);display:flex;align-items:center;gap:12px;}
+.next b{color:var(--ink);}
 
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;}
-.value{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:22px;}
-.value b{display:block;font-size:19px;margin-bottom:4px;color:var(--tinta);}
-.value span{color:var(--suave);font-size:16px;}
+/* Valores */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.value{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;}
+.value .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:16px;}
+.value b{display:block;font-size:20px;letter-spacing:-0.01em;margin-bottom:4px;}
+.value span{color:var(--muted);font-size:16px;}
 
-.contact{background:var(--verde);color:var(--blanco);border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;}
-.contact h2{color:var(--blanco);margin:0 0 6px;}
-.contact p{margin:0;color:var(--claro);}
-.mail{background:var(--amarillo);color:var(--tinta);}
+/* Contacto */
+.contact{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:32px;padding:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px;}
+.contact .blob{opacity:.5;}
+.contact h2{color:#fff;margin:0 0 8px;position:relative;}
+.contact p{margin:0;color:#B9BDC9;position:relative;}
+.contact .btn{position:relative;background:var(--yellow);color:var(--ink);font-size:17px;}
 
-footer{padding:60px 0 46px;color:var(--suave);font-size:15px;}
-footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border-top:1px solid var(--linea);padding-top:24px;}
-footer a{color:var(--suave);}
+footer{padding:64px 0 46px;color:var(--muted);font-size:15px;}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:26px;}
+footer a{color:var(--muted);}
 
+@media (max-width:900px){ .apps{grid-template-columns:1fr;} }
 @media (max-width:720px){
-  .nav nav{display:none;}
-  .deco{display:none;}
-  .deco.y{display:block;right:8% !important;bottom:-40px !important;}
-  .hero{padding:44px 0 80px;}
-  .app{grid-template-columns:1fr;padding:24px;}
-  .app img{width:88px;height:88px;border-radius:22px;}
-  .app.app-banner{padding:0 0 24px;}
-  .app.app-banner .banner{width:100%;height:auto;border-radius:0;}
-  .app.app-banner > div{padding:0 24px;}
+  .nav nav a:not(.cta){display:none;}
+  .hero{padding:44px 0 70px;}
+  .b1{width:260px;height:260px;right:-90px;} .b2{width:200px;height:200px;right:40px;top:240px;} .b3{display:none;}
   .values{grid-template-columns:1fr;}
-  .contact{padding:30px 24px;}
+  .contact{padding:34px 26px;border-radius:26px;}
+  .app .body{padding:22px 22px 24px;}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;} .app,.btn{transition:none;}}
 </style>
 </head>
 <body>
-<header>
-  <div class="deco" style="width:120px;height:140px;right:6%;top:120px;transform:rotate(9deg)"></div>
-  <div class="deco y" style="width:90px;height:105px;right:22%;bottom:-30px;transform:rotate(-8deg)"></div>
-  <div class="deco" style="width:150px;height:175px;right:-30px;bottom:30px;transform:rotate(-12deg)"></div>
+<div class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="dcl4pps, inicio">
+      <svg viewBox="0 0 448 124" height="34" aria-hidden="true" focusable="false">
+        <text x="0" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#111318">dcl</text>
+        <g transform="translate(150 8) rotate(-5 48 54)">
+          <rect width="96" height="112" rx="14" fill="#FFC93C"/>
+          <path d="M58 20 L26 92 M58 20 L58 96 M20 70 L82 70" fill="none" stroke="#111318" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <text x="252" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#111318">pps</text>
+      </svg>
+    </a>
+    <nav>
+      <a href="#apps">Apps</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a class="cta" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap">
-    <div class="nav">
-      <a class="brand" href="./" aria-label="dcl4pps, inicio">
-        <svg viewBox="0 0 448 124" height="40" aria-hidden="true" focusable="false">
-          <text x="0" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#FFFFFF">dcl</text>
-          <g transform="translate(150 8) rotate(-5 48 54)">
-            <rect width="96" height="112" rx="14" fill="#FFC93C"/>
-            <path d="M58 20 L26 92 M58 20 L58 96 M20 70 L82 70" fill="none" stroke="#10251A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <text x="252" y="94" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="106" letter-spacing="-4" fill="#FFFFFF">pps</text>
-        </svg>
-      </a>
-      <nav aria-label="Secciones"><a href="#apps">Apps</a><a href="#contacto">Contacto</a></nav>
-    </div>
-    <div class="hero">
-      <h1>Apps sencillas, <em>bien hechas</em>.</h1>
-      <p>En dcl4pps hacemos apps para Android que resuelven una cosa y la resuelven bien: sin registros, sin complicaciones y respetando tus datos.</p>
+    <div class="stack" aria-hidden="true"><span class="s3"></span><img class="s1" src="img/cromitos.png" alt=""><img class="s2" src="img/ohmazonia.png" alt=""></div>
+    <span class="pill"><i>A</i> Estudio independiente · Android</span>
+    <h1>Apps y juegos <span class="hl">sencillos</span>,<br><span class="grad">bien hechos</span>.</h1>
+    <p>En dcl4pps hacemos apps que resuelven una cosa y la resuelven bien, y juegos que se entienden en un segundo. Sin registros, sin complicaciones y respetando tus datos.</p>
+    <div class="actions">
+      <a class="btn dark" href="#apps">Ver las apps</a>
+      <a class="btn light" href="#contacto">Escríbenos</a>
     </div>
   </div>
 </header>
@@ -121,55 +167,66 @@ footer a{color:var(--suave);}
 <main>
   <section id="apps">
     <div class="wrap">
+      <p class="eyebrow">Lo que hacemos</p>
       <h2>Nuestras apps</h2>
       <p class="sub">Pocas, pero cuidadas al detalle.</p>
 
-      <article class="app">
-        <img src="img/cromitos.png" alt="Icono de Cromitos">
-        <div>
-          <h3>Cromitos</h3>
-          <p class="kicker">Faltas y repes de tus álbumes de cromos</p>
-          <p>Marca los cromos que tienes y Cromitos te dice al momento cuáles te faltan y cuáles están repes, con la lista preparada para cambiar.</p>
-          <ul>
-            <li>Listas de faltas y repes listas para compartir por WhatsApp o en grupos.</li>
-            <li>Cruza tu colección con la de otra persona y ve qué os podéis cambiar.</li>
-            <li>Sin registro y sin conexión: tus datos se quedan en tu móvil.</li>
-          </ul>
-          <div class="btns">
-            <a class="btn web" href="https://cromitos.app/">Ver la web de Cromitos</a>
-            <a class="btn play" data-app="cromitos" href="https://play.google.com/store/apps/details?id=com.danilocl.cromitos">
-              <svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
-              <span><small>Descárgala en</small>Google Play</span>
-            </a>
+      <div class="apps">
+        <article class="app cromitos">
+          <img class="banner" src="img/cromitos-banner.jpg" alt="Cromitos: tus faltas y repes, listas para cambiar" width="1024" height="500" loading="lazy">
+          <div class="body">
+            <div class="head"><h3>Cromitos</h3><span class="tag kind">App</span></div>
+            <p class="kicker">Faltas y repes de tus álbumes de cromos</p>
+            <p class="desc">Marca los cromos que tienes y Cromitos te dice al momento cuáles te faltan y cuáles están repes, con la lista preparada para cambiar.</p>
+            <ul>
+              <li>Listas de faltas y repes listas para WhatsApp o grupos.</li>
+              <li>Cruza tu colección con la de otra persona y ve qué os podéis cambiar.</li>
+              <li>Sin registro y sin conexión: tus datos se quedan en tu móvil.</li>
+            </ul>
+            <div class="btns">
+              <a class="btn web" href="https://cromitos.app/">Ver la web</a>
+              <a class="btn play" data-app="cromitos" href="https://play.google.com/store/apps/details?id=com.danilocl.cromitos">
+                <svg width="22" height="24" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
+                <span><small>Descárgala en</small>Google Play</span>
+              </a>
+            </div>
           </div>
-        </div>
-      </article>
-      <article class="app app-banner">
-        <img class="banner" src="img/ohmazonia-banner.jpg" alt="Ohmazonia: cierra el circuito" width="1024" height="500" loading="lazy">
-        <div>
-          <h3>Ohmazonia <span class="soon">Próximamente</span></h3>
-          <p class="kicker">Juego: una anguila eléctrica río abajo</p>
-          <p>Eres una anguila eléctrica. Rodea a los bichos del río, cierra el circuito con tu cuerpo y descarga.</p>
-          <ul>
-            <li>Nueve ríos hasta el mar, cada uno con sus oleadas, bichos nuevos y un jefe.</li>
-            <li>Tres anguilas distintas y poderes que cambian cómo descargas.</li>
-            <li>Bichos reales del Amazonas, con curiosidades de cada uno.</li>
-          </ul>
-          <div class="btns">
-            <a class="btn web" data-web="ohmazonia" href="https://dacaplav.github.io/ohmazonia/">Ver la web de Ohmazonia</a>
-            <a class="btn play" data-app="ohmazonia" href="https://play.google.com/store/apps/details?id=com.dcl4pps.ohmazonia">
-              <svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
-              <span><small>Descárgala en</small>Google Play</span>
-            </a>
-          </div>
-        </div>
-      </article>
-      <div class="next">Más apps en camino.</div>
+        </article>
 
+        <article class="app ohmazonia">
+          <img class="banner" src="img/ohmazonia-banner.jpg" alt="Ohmazonia: cierra el circuito" width="1024" height="500" loading="lazy">
+          <div class="body">
+            <div class="head"><h3>Ohmazonia</h3><span class="tag kind">Juego</span><span class="tag soon">Próximamente</span></div>
+            <p class="kicker">Una anguila eléctrica río abajo</p>
+            <p class="desc">Eres una anguila eléctrica. Rodea a los bichos del río, cierra el circuito con tu cuerpo y descarga.</p>
+            <ul>
+              <li>Nueve ríos hasta el mar, cada uno con sus oleadas, bichos nuevos y un jefe.</li>
+              <li>Tres anguilas distintas y poderes que cambian cómo descargas.</li>
+              <li>Bichos reales del Amazonas, con curiosidades de cada uno.</li>
+            </ul>
+            <div class="btns">
+              <a class="btn web" data-web="ohmazonia" href="https://dacaplav.github.io/ohmazonia/">Ver la web</a>
+              <a class="btn play" data-app="ohmazonia" href="https://play.google.com/store/apps/details?id=com.dcl4pps.ohmazonia">
+                <svg width="22" height="24" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
+                <span><small>Descárgala en</small>Google Play</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="next">✨ <span><b>Más apps en camino.</b> Si tienes una idea, cuéntanosla.</span></div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="wrap">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Lo que nos importa</h2>
+      <p class="sub">Tres reglas que cumplen todas nuestras apps.</p>
       <div class="values">
-        <div class="value"><b>Sin registro</b><span>Abres la app y la usas. No pedimos cuentas ni contraseñas.</span></div>
-        <div class="value"><b>Tus datos, en tu móvil</b><span>Lo que guardas se queda en tu dispositivo, no en nuestros servidores.</span></div>
-        <div class="value"><b>Gratis</b><span>Las apps se pueden usar gratis; algunas se mantienen con anuncios o con una compra opcional.</span></div>
+        <div class="value"><div class="ico" style="background:#EEF0FF">🔓</div><b>Sin registro</b><span>Abres la app y la usas. No pedimos cuentas ni contraseñas.</span></div>
+        <div class="value"><div class="ico" style="background:#E2F7F4">📱</div><b>Tus datos, en tu móvil</b><span>Lo que guardas se queda en tu dispositivo, no en nuestros servidores.</span></div>
+        <div class="value"><div class="ico" style="background:#FFF1C7">🎁</div><b>Gratis</b><span>Las apps se pueden usar gratis; algunas se mantienen con anuncios o con una compra opcional.</span></div>
       </div>
     </div>
   </section>
@@ -177,11 +234,13 @@ footer a{color:var(--suave);}
   <section id="contacto">
     <div class="wrap">
       <div class="contact">
+        <div class="blob" style="width:300px;height:300px;background:var(--indigo);right:-60px;top:-120px;"></div>
+        <div class="blob" style="width:220px;height:220px;background:var(--mint);right:200px;bottom:-140px;opacity:.35"></div>
         <div>
-          <h2>Contacto</h2>
+          <h2>Hablemos</h2>
           <p>¿Dudas, ideas o problemas con alguna app? Escríbenos.</p>
         </div>
-        <a class="btn mail" href="mailto:dcl4pps@gmail.com">dcl4pps@gmail.com</a>
+        <a class="btn" href="mailto:dcl4pps@gmail.com">dcl4pps@gmail.com</a>
       </div>
     </div>
   </section>
@@ -213,6 +272,8 @@ document.querySelectorAll('.btn.web[data-web]').forEach(a => {
 if(!Object.values(PLAY_PUBLISHED).some(Boolean)){
   const d = document.getElementById('playdev'); d.previousSibling.remove(); d.remove();
 }
+const bar = document.getElementById('top');
+addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive:true });
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
