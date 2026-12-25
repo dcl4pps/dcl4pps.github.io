@@ -54,6 +54,9 @@ h2{font-size:clamp(30px,4.5vw,42px);line-height:1.1;letter-spacing:-0.02em;margi
 .btn.play{background:var(--tinta);color:var(--blanco);padding:10px 20px 10px 14px;line-height:1.15;}
 .btn.play small{display:block;font-weight:450;font-size:13px;opacity:.8;}
 .btn.play[aria-disabled="true"]{cursor:default;}
+.btn.web[aria-disabled="true"]{cursor:default;background:var(--linea);color:var(--suave);}
+.app + .app{margin-top:20px;}
+.soon{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 10px;border-radius:999px;background:#FFC93C;color:#3a2a00;font-size:13px;font-weight:700;letter-spacing:0;}
 .next{margin-top:18px;border:2px dashed var(--linea);border-radius:24px;padding:22px 30px;color:var(--suave);}
 
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;}
@@ -128,7 +131,27 @@ footer a{color:var(--suave);}
           </ul>
           <div class="btns">
             <a class="btn web" href="https://cromitos.app/">Ver la web de Cromitos</a>
-            <a class="btn play" href="https://play.google.com/store/apps/details?id=com.danilocl.cromitos">
+            <a class="btn play" data-app="cromitos" href="https://play.google.com/store/apps/details?id=com.danilocl.cromitos">
+              <svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
+              <span><small>Descárgala en</small>Google Play</span>
+            </a>
+          </div>
+        </div>
+      </article>
+      <article class="app">
+        <img src="img/ohmazonia.png" alt="Icono de Ohmazonia">
+        <div>
+          <h3>Ohmazonia <span class="soon">Próximamente</span></h3>
+          <p class="kicker">Juego: una anguila eléctrica río abajo</p>
+          <p>Eres una anguila eléctrica. Rodea a los bichos del río, cierra el circuito con tu cuerpo y descarga.</p>
+          <ul>
+            <li>Nueve ríos hasta el mar, cada uno con sus oleadas, bichos nuevos y un jefe.</li>
+            <li>Tres anguilas distintas y poderes que cambian cómo descargas.</li>
+            <li>Bichos reales del Amazonas, con curiosidades de cada uno.</li>
+          </ul>
+          <div class="btns">
+            <a class="btn web" data-web="ohmazonia" href="https://dacaplav.github.io/ohmazonia/">Ver la web de Ohmazonia</a>
+            <a class="btn play" data-app="ohmazonia" href="https://play.google.com/store/apps/details?id=com.dcl4pps.ohmazonia">
               <svg width="24" height="26" viewBox="0 0 26 28" aria-hidden="true"><path d="M2 1.6 L24 14 L2 26.4 Z" fill="#FFC93C"/><path d="M2 1.6 L15.2 14 L2 26.4 Z" fill="#7BD88F"/></svg>
               <span><small>Descárgala en</small>Google Play</span>
             </a>
@@ -140,7 +163,7 @@ footer a{color:var(--suave);}
       <div class="values">
         <div class="value"><b>Sin registro</b><span>Abres la app y la usas. No pedimos cuentas ni contraseñas.</span></div>
         <div class="value"><b>Tus datos, en tu móvil</b><span>Lo que guardas se queda en tu dispositivo, no en nuestros servidores.</span></div>
-        <div class="value"><b>Gratis</b><span>Las apps se pueden usar gratis; algunas se mantienen con anuncios.</span></div>
+        <div class="value"><b>Gratis</b><span>Las apps se pueden usar gratis; algunas se mantienen con anuncios o con una compra opcional.</span></div>
       </div>
     </div>
   </section>
@@ -167,12 +190,21 @@ footer a{color:var(--suave);}
   </div>
 </footer>
 <script>
-/* Cambiar a true cuando Cromitos esté publicada en Google Play */
-const PLAY_PUBLISHED = false;
-if(!PLAY_PUBLISHED){
-  const a = document.querySelector('.btn.play');
+/* Poner a true cuando cada app esté publicada en Google Play */
+const PLAY_PUBLISHED = { cromitos: false, ohmazonia: false };
+/* Poner a true cuando cada web dedicada esté abierta */
+const WEB_OPEN = { ohmazonia: false };
+document.querySelectorAll('.btn.play[data-app]').forEach(a => {
+  if(PLAY_PUBLISHED[a.dataset.app]) return;
   a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
   a.querySelector('small').textContent = 'Muy pronto en';
+});
+document.querySelectorAll('.btn.web[data-web]').forEach(a => {
+  if(WEB_OPEN[a.dataset.web]) return;
+  a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+  a.textContent = 'Web muy pronto';
+});
+if(!Object.values(PLAY_PUBLISHED).some(Boolean)){
   const d = document.getElementById('playdev'); d.previousSibling.remove(); d.remove();
 }
 document.getElementById('year').textContent = new Date().getFullYear();
